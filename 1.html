@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipe Card - Chocolate Cake</title>
+<style> body {
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg, #fbc2eb, #a6c1ee); display: flex;
+justify-content: center; align-items: center; padding: 20px;
+min-height: 100vh;
+}
+.card {
+background: white; border-radius: 20px;
+box-shadow: 0 6px 20px rgba(0,0,0,0.25); max-width: 450px;
+ 
+width: 100%; padding: 20px;
+animation: fadeIn 1s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); }
+}
+.card h1 {
+text-align: center;
+margin-bottom: 15px; color: #6c63ff;
+}
+.card img {
+width: 100%;
+border-radius: 15px; margin-bottom: 15px;
+transition: transform 0.4s ease;
+}
+.card img:hover { transform: scale(1.03);
+}
+.info {
+text-align: center; margin: 10px 0; font-size: 15px;
+ 
+color: #555;
+}
+button {
+margin: 6px 4px; padding: 10px 15px; border: none;
+border-radius: 10px; cursor: pointer;
+background: #6c63ff; color: white;
+font-size: 14px;
+transition: transform 0.2s, background 0.3s;
+}
+button:hover {
+background: #574fd6; transform: translateY(-2px);
+}
+ul, ol {
+margin: 10px 0; padding-left: 20px; display: none;
+}
+li {
+margin-bottom: 8px; padding: 4px;
+border-radius: 5px;
+ 
+transition: background 0.3s, color 0.3s;
+}
+li:hover {
+background: #f1f1ff; color: #6c63ff;
+}
+.highlight {
+background: #d9e4ff; font-weight: bold;
+}
+#timer {
+text-align: center; font-weight: bold; margin: 12px 0; color: #d9534f; font-size: 16px;
+}
+/* Progress bar */
+.progress-container { width: 100%;
+background: #eee; border-radius: 20px; overflow: hidden; margin: 10px 0 15px;
+}
+.progress-bar {
+ 
+height: 10px; width: 0%;
+background: linear-gradient(90deg, #6c63ff, #a6c1ee); transition: width 0.5s ease;
+}
+/* Print-friendly */ @media print {
+button, #timer, .progress-container { display: none;
+}
+body {
+background: white;
+}
+.card {
+box-shadow: none;
+border: 1px solid #ddd;
+}
+}
+/* Responsive */
+@media (max-width: 600px) {
+.card {
+max-width: 100%; padding: 15px;
+}
+}
+</style>
+ 
+</head>
+<body>
+
+
+<div class="card">
+<h1>o’ zo Chocolate Cake</h1>
+<p class="info">⏱ Prep Time: 45 mins | 🍽 Serves: 4</p>
+
+
+<div id="timer">Timer: 00:00</div>
+
+
+<div class="progress-container">
+<div id="progress-bar" class="progress-bar"></div>
+</div>
+
+
+<button onclick="toggleList('ingredients')">Show Ingredients</button>
+<ul id="ingredients">
+<li>2 cups flour</li>
+<li>1 cup sugar</li>
+<li>1/2 cup cocoa powder</li>
+<li>2 eggs</li>
+<li>1 cup milk</li>
+</ul>
+
+
+<button onclick="toggleList('steps')">Show Steps</button>
+<ol id="steps">
+<li>Preheat oven to 180°C.</li>
+<li>Mix dry ingredients.</li>
+ 
+<li>Add eggs and milk.</li>
+<li>Pour into baking pan.</li>
+<li>Bake for 30 minutes.</li>
+</ol>
+
+
+<button onclick="startCooking()">Start Cooking</button>
+<button onclick="nextStep()">Next Step</button>
+<button onclick="window.print()">🖨 Print Recipe</button>
+</div>
+
+
+<script>
+function toggleList(id) {
+const list = document.getElementById(id);
+list.style.display = list.style.display === "block" ? "none" : "block";
+}
+
+
+let currentStep = 0; let timerInterval;
+let totalSeconds = 45 * 60; // 45 minutes
+
+
+function startCooking() {
+const steps = document.querySelectorAll("#steps li"); steps.forEach(s => s.classList.remove("highlight")); currentStep = 0;
+if (steps.length > 0) steps[currentStep].classList.add("highlight");
+ 
+clearInterval(timerInterval); totalSeconds = 45 * 60; updateTimer();
+timerInterval = setInterval(updateTimer, 1000);
+
+
+updateProgressBar();
+}
+
+
+function nextStep() {
+const steps = document.querySelectorAll("#steps li"); if (currentStep < steps.length - 1) {
+steps[currentStep].classList.remove("highlight"); currentStep++;
+steps[currentStep].classList.add("highlight"); updateProgressBar();
+}
+}
+
+
+function updateTimer() {
+const minutes = Math.floor(totalSeconds / 60); const seconds = totalSeconds % 60; document.getElementById("timer").innerText =
+"Timer: " + String(minutes).padStart(2, '0') + ":" + String(seconds).padStart(2, '0');
+
+
+if (totalSeconds <= 0) {
+clearInterval(timerInterval);
+ 
+alert("_' `•●´ Time’s up! Your cake should be ready ˛.‘~.ª~·3˙  ");
+} else {
+totalSeconds--;
+}
+}
+
+
+function updateProgressBar() {
+const steps = document.querySelectorAll("#steps li"); const progress = ((currentStep + 1) / steps.length) * 100;
+document.getElementById("progress-bar").style.width = progress + "%";
+}
+</script>
+</body>
+</html>
